@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Budget Buddy — Smart Daily Budget & Personal Finance</title>
   <meta name="description" content="Offline-first personal finance & daily budget app built with Flutter, Drift (SQLite), and Firebase. 8 languages and 155 world currencies." />
-  <link rel="icon" type="image/png" href="assets/00_app_icon_512x512.png" />
+  <link rel="icon" type="image/webp" href="assets/web/00_app_icon.webp" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -13,7 +13,7 @@
     :root {
       --bg-0: #050D0C;
       --bg-1: #0B1F1D;
-      --card: rgba(13, 33, 30, 0.72);
+      --card: rgba(11, 29, 26, 0.92);
       --border: rgba(92, 242, 208, 0.16);
       --teal: #19C3A6;
       --mint: #5CF2D0;
@@ -27,7 +27,7 @@
     body {
       font-family: 'Plus Jakarta Sans', 'Cairo', system-ui, sans-serif;
       background:
-        radial-gradient(ellipse 80% 45% at 50% -10%, rgba(25, 195, 166, 0.18), transparent 60%),
+        radial-gradient(ellipse 80% 45% at 50% -10%, rgba(25, 195, 166, 0.16), transparent 60%),
         linear-gradient(180deg, var(--bg-0) 0%, var(--bg-1) 50%, var(--bg-0) 100%);
       color: var(--text);
       line-height: 1.65;
@@ -39,16 +39,17 @@
     a:hover { text-decoration: underline; }
     .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
 
-    /* Scroll Reveal */
+    /* Bidirectional Scroll Reveal (re-triggers smoothly on scroll up & down) */
     .reveal {
       opacity: 0;
-      transform: translateY(26px);
-      transition: opacity 0.68s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0s),
-                  transform 0.68s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0s);
+      transform: translateY(22px);
+      will-change: transform, opacity;
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0s),
+                  transform 0.55s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0s);
     }
     .reveal.is-in { opacity: 1; transform: translateY(0); }
     @media (prefers-reduced-motion: reduce) {
-      .reveal { opacity: 1; transform: none; transition: none; }
+      .reveal { opacity: 1; transform: none; transition: none; will-change: auto; }
     }
 
     /* Floating Glass Navbar */
@@ -62,11 +63,11 @@
       max-width: 1080px; margin: 0 auto;
       padding: 8px 10px 8px 14px;
       border-radius: 999px;
-      background: rgba(7, 20, 18, 0.80);
-      backdrop-filter: blur(20px) saturate(140%);
-      -webkit-backdrop-filter: blur(20px) saturate(140%);
+      background: rgba(7, 20, 18, 0.84);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       border: 1px solid rgba(92, 242, 208, 0.22);
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.08);
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
     }
     html[dir="rtl"] .nav-shell { padding: 8px 14px 8px 10px; }
@@ -79,7 +80,7 @@
     .brand img {
       width: 36px; height: 36px; border-radius: 10px;
       border: 1px solid rgba(92, 242, 208, 0.35);
-      box-shadow: 0 0 18px rgba(25, 195, 166, 0.35);
+      box-shadow: 0 0 14px rgba(25, 195, 166, 0.28);
     }
     .nav-center {
       display: flex; align-items: center; gap: 2px;
@@ -109,7 +110,7 @@
       background: linear-gradient(135deg, var(--teal), #129E86);
       color: #041311; padding: 8px 16px; border-radius: 999px;
       font-weight: 800; font-size: 0.85rem; text-decoration: none;
-      box-shadow: 0 6px 20px rgba(25, 195, 166, 0.30);
+      box-shadow: 0 4px 16px rgba(25, 195, 166, 0.28);
       transition: filter 0.2s, transform 0.15s; white-space: nowrap;
     }
     .nav-cta:hover { filter: brightness(1.08); text-decoration: none; transform: translateY(-1px); }
@@ -124,9 +125,9 @@
       display: none; max-width: 1080px; margin: 10px auto 0;
       padding: 12px; border-radius: 20px;
       background: rgba(7, 20, 18, 0.94);
-      backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
       border: 1px solid rgba(92, 242, 208, 0.22);
-      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.5);
       flex-direction: column; gap: 4px;
     }
     .mobile-drawer.open { display: flex; }
@@ -149,7 +150,7 @@
     }
 
     /* Hero */
-    .hero-wrap { position: relative; padding: 62px 0 76px; overflow: hidden; }
+    .hero-wrap { position: relative; padding: 62px 0 76px; overflow: hidden; contain: layout style; }
     .horizon-arc {
       position: absolute; left: 50%; transform: translateX(-50%);
       width: 150%; max-width: 1800px; height: 220px; pointer-events: none;
@@ -157,16 +158,16 @@
     .horizon-arc.bottom {
       bottom: -155px;
       border-radius: 50% 50% 0 0;
-      border-top: 1.5px solid rgba(92, 242, 208, 0.38);
-      background: radial-gradient(ellipse at 50% 0%, rgba(25, 195, 166, 0.22), transparent 68%);
-      box-shadow: 0 -18px 65px rgba(25, 195, 166, 0.14);
+      border-top: 1.5px solid rgba(92, 242, 208, 0.36);
+      background: radial-gradient(ellipse at 50% 0%, rgba(25, 195, 166, 0.20), transparent 68%);
+      box-shadow: 0 -10px 32px rgba(25, 195, 166, 0.12);
     }
     .horizon-arc.top {
       top: -155px;
       border-radius: 0 0 50% 50%;
-      border-bottom: 1.5px solid rgba(92, 242, 208, 0.35);
-      background: radial-gradient(ellipse at 50% 100%, rgba(25, 195, 166, 0.18), transparent 68%);
-      box-shadow: 0 18px 65px rgba(25, 195, 166, 0.12);
+      border-bottom: 1.5px solid rgba(92, 242, 208, 0.34);
+      background: radial-gradient(ellipse at 50% 100%, rgba(25, 195, 166, 0.16), transparent 68%);
+      box-shadow: 0 10px 32px rgba(25, 195, 166, 0.10);
     }
     .hero { display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 40px; align-items: center; position: relative; z-index: 2; }
     @media (max-width: 880px) {
@@ -179,7 +180,7 @@
       background: rgba(25, 195, 166, 0.12); border: 1px solid rgba(92, 242, 208, 0.28); color: var(--mint);
       margin-bottom: 18px;
     }
-    .badge-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 10px var(--mint); }
+    .badge-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 8px var(--mint); }
     h1 { font-size: clamp(2.1rem, 4.3vw, 3.25rem); line-height: 1.16; font-weight: 800; margin-bottom: 16px; }
     h1 span {
       background: linear-gradient(120deg, var(--teal), var(--mint));
@@ -191,25 +192,25 @@
       background: linear-gradient(135deg, var(--teal), #129E86);
       color: #041311; font-weight: 800; padding: 14px 24px; border-radius: 14px;
       display: inline-flex; align-items: center; gap: 9px; cursor: pointer;
-      box-shadow: 0 12px 32px rgba(25, 195, 166, 0.28);
+      box-shadow: 0 10px 24px rgba(25, 195, 166, 0.24);
       transition: transform 0.16s, filter 0.2s;
     }
     .btn-primary:hover { text-decoration: none; filter: brightness(1.07); transform: translateY(-2px); }
     .btn-secondary {
-      border: 1px solid rgba(92, 242, 208, 0.24); background: rgba(11, 31, 29, 0.68); color: var(--text);
+      border: 1px solid rgba(92, 242, 208, 0.24); background: rgba(11, 31, 29, 0.85); color: var(--text);
       padding: 14px 22px; border-radius: 14px; font-weight: 700; display: inline-flex; align-items: center; gap: 8px;
       transition: border-color 0.2s, background 0.2s;
     }
-    .btn-secondary:hover { text-decoration: none; border-color: rgba(92, 242, 208, 0.5); background: rgba(25, 195, 166, 0.10); }
+    .btn-secondary:hover { text-decoration: none; border-color: rgba(92, 242, 208, 0.5); background: rgba(25, 195, 166, 0.12); }
     .hero-banner {
       border-radius: var(--radius); overflow: hidden;
       border: 1px solid rgba(92, 242, 208, 0.22);
-      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55), 0 0 50px rgba(25, 195, 166, 0.12);
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.48);
     }
     .hero-banner img { display: block; width: 100%; height: auto; }
 
     /* Sections Shared */
-    section { padding: 64px 0; position: relative; }
+    section { padding: 64px 0; position: relative; contain: layout style; }
     .sec-head { text-align: center; max-width: 640px; margin: 0 auto 34px; }
     .sec-title { font-size: clamp(1.65rem, 3vw, 2.2rem); font-weight: 800; margin-bottom: 10px; line-height: 1.24; }
     .sec-sub { color: var(--muted); font-size: 1rem; }
@@ -219,20 +220,18 @@
       max-width: 960px; margin: 0 auto;
       background: var(--card); border: 1px solid rgba(92, 242, 208, 0.22);
       border-radius: 24px; padding: 14px;
-      backdrop-filter: blur(14px);
-      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.48), 0 0 44px rgba(25, 195, 166, 0.09);
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45);
     }
     .trailer-frame {
       width: 100%; aspect-ratio: 16 / 9; display: block;
       border-radius: 16px; background: #030908;
     }
 
-    /* Features Grid */
+    /* Features Grid (fast scrolling, zero backdrop blur lag) */
     .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
     .card {
       background: var(--card); border: 1px solid var(--border);
       border-radius: var(--radius); padding: 24px;
-      backdrop-filter: blur(12px);
       transition: border-color 0.25s, transform 0.25s;
     }
     .feat-card:hover { border-color: rgba(92, 242, 208, 0.38); transform: translateY(-3px); }
@@ -257,19 +256,20 @@
       border-radius: 28px; overflow: hidden;
       background: #061311;
       border: 1.5px solid rgba(92, 242, 208, 0.18);
-      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.50);
+      will-change: transform, opacity;
       transform: translate(-50%, -50%) scale(0.55);
       opacity: 0; pointer-events: none;
-      transition: transform 0.56s cubic-bezier(0.22, 1, 0.36, 1),
-                  opacity 0.56s cubic-bezier(0.22, 1, 0.36, 1),
-                  border-color 0.4s, box-shadow 0.4s;
+      transition: transform 0.54s cubic-bezier(0.22, 1, 0.36, 1),
+                  opacity 0.54s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.35s, box-shadow 0.35s;
     }
     .cf-slide img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .cf-slide[data-pos="0"] {
       transform: translate(-50%, -50%) scale(1);
       opacity: 1; z-index: 6; pointer-events: auto;
       border-color: rgba(92, 242, 208, 0.65);
-      box-shadow: 0 28px 65px rgba(0, 0, 0, 0.68), 0 0 42px rgba(25, 195, 166, 0.22);
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.60), 0 0 28px rgba(25, 195, 166, 0.20);
     }
     .cf-slide[data-pos="-1"] {
       transform: translate(calc(-50% - 215px), -50%) scale(0.82) rotateY(15deg);
@@ -301,7 +301,7 @@
     .cf-nav {
       width: 40px; height: 40px; border-radius: 999px;
       display: inline-flex; align-items: center; justify-content: center;
-      background: rgba(13, 33, 30, 0.85); border: 1px solid rgba(92, 242, 208, 0.28);
+      background: rgba(13, 33, 30, 0.90); border: 1px solid rgba(92, 242, 208, 0.28);
       color: var(--mint); cursor: pointer; transition: background 0.2s, transform 0.15s;
     }
     .cf-nav:hover { background: rgba(25, 195, 166, 0.20); transform: scale(1.06); }
@@ -312,7 +312,7 @@
       transition: width 0.28s, background 0.28s, box-shadow 0.28s;
     }
     .cf-dot.active {
-      width: 24px; background: var(--mint); box-shadow: 0 0 12px rgba(92, 242, 208, 0.55);
+      width: 24px; background: var(--mint); box-shadow: 0 0 10px rgba(92, 242, 208, 0.50);
     }
     .cf-caption { text-align: center; margin-top: 14px; font-weight: 700; font-size: 1.02rem; color: var(--text); }
 
@@ -321,19 +321,18 @@
       position: relative; overflow: hidden;
       padding: 84px 0 76px;
       text-align: center;
+      contain: layout style;
     }
     .download-inner { position: relative; z-index: 2; max-width: 640px; margin: 0 auto; }
     .download-actions { display: flex; flex-direction: column; align-items: center; gap: 18px; margin-top: 26px; }
-    .dl-btn-hero {
-      padding: 15px 30px; font-size: 1.02rem; border-radius: 16px;
-    }
+    .dl-btn-hero { padding: 15px 30px; font-size: 1.02rem; border-radius: 16px; }
     .store-badges-row {
       display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; align-items: center;
     }
     .store-badge {
       display: inline-flex; align-items: center; gap: 11px;
       padding: 10px 18px; border-radius: 14px;
-      background: rgba(8, 22, 20, 0.90);
+      background: rgba(8, 22, 20, 0.92);
       border: 1px solid rgba(92, 242, 208, 0.24);
       color: var(--text); text-decoration: none;
       min-width: 174px; transition: border-color 0.2s, background 0.2s, transform 0.15s;
@@ -357,7 +356,7 @@
     .stack-pills { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
     .pill {
       padding: 7px 14px; border-radius: 999px; font-size: 0.85rem; font-weight: 600;
-      background: rgba(8, 22, 20, 0.90); border: 1px solid var(--border); color: var(--text);
+      background: rgba(8, 22, 20, 0.92); border: 1px solid var(--border); color: var(--text);
     }
 
     footer {
@@ -388,7 +387,7 @@
   <header>
     <div class="nav-shell">
       <a href="index.html" class="brand">
-        <img src="assets/00_app_icon_512x512.png" alt="Budget Buddy Icon" />
+        <img src="assets/web/00_app_icon.webp" alt="Budget Buddy Icon" width="36" height="36" decoding="async" />
         <span>Budget Buddy</span>
       </a>
       <nav class="nav-center" aria-label="Main navigation">
@@ -432,7 +431,7 @@
   <main>
     <div class="hero-wrap">
       <div class="container hero">
-        <div class="reveal is-in">
+        <div class="reveal is-in" data-reveal>
           <div class="badge">
             <span class="badge-dot"></span>
             <span data-lang="en">Offline-First Personal Finance · Android &amp; iOS</span>
@@ -458,8 +457,8 @@
             </a>
           </div>
         </div>
-        <div class="hero-banner reveal is-in" style="--delay: 0.12s">
-          <img src="assets/01_feature_graphic_1024x500.png" alt="Budget Buddy Feature Graphic" />
+        <div class="hero-banner reveal is-in" data-reveal style="--delay: 0.1s">
+          <img src="assets/web/01_feature_graphic.webp" alt="Budget Buddy Feature Graphic" width="1024" height="500" decoding="async" />
         </div>
       </div>
       <div class="horizon-arc bottom" aria-hidden="true"></div>
@@ -471,14 +470,14 @@
           <h2 class="sec-title" data-lang="en">Official Trailer</h2>
           <h2 class="sec-title" data-lang="ar">الفيديو التعريفي</h2>
         </div>
-        <div class="trailer-card reveal" data-reveal style="--delay: 0.08s">
+        <div class="trailer-card reveal" data-reveal style="--delay: 0.06s">
           <video
             id="trailerVideo"
             class="trailer-frame"
             controls
             playsinline
             preload="metadata"
-            poster="assets/01_feature_graphic_1024x500.png"
+            poster="assets/web/01_feature_graphic.webp"
             src="assets/budget_buddy_trailer_en.mp4">
           </video>
         </div>
@@ -503,7 +502,7 @@
             <p data-lang="en">Calculates exact spendable daily budget from salary, reserved commitments, and days left in your pay cycle.</p>
             <p data-lang="ar">بيحسب المبلغ الآمن لصرفك اليومي تلقائيًا بعد خصم التزاماتك وفواتيرك على حسب الأيام الباقية من دورتك الشهرية.</p>
           </div>
-          <div class="card feat-card reveal" data-reveal style="--delay: 0.07s">
+          <div class="card feat-card reveal" data-reveal style="--delay: 0.06s">
             <div class="feat-icon">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
             </div>
@@ -511,7 +510,7 @@
             <p data-lang="en">Never get surprised by renewals or monthly installments with smart reminders and duplicate protection.</p>
             <p data-lang="ar">متابعة دقيقة لمواعيد تجديد الاشتراكات والأقساط مع تنبيهات مسبقة وحماية من تكرار تسجيل المصروف.</p>
           </div>
-          <div class="card feat-card reveal" data-reveal style="--delay: 0.14s">
+          <div class="card feat-card reveal" data-reveal style="--delay: 0.12s">
             <div class="feat-icon">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 0 3 2 4.5V20h4v-2h3v2h4v-4c1-.5 1.7-1 2-2h2v-4h-2c0-1-.5-1.5-1-2V5z"/></svg>
             </div>
@@ -519,7 +518,7 @@
             <p data-lang="en">Track emergency funds, savings targets, and money owed to or by friends in one place.</p>
             <p data-lang="ar">تابع صندوق الطوارئ وأهدافك الادخارية وتسويات الديون والسُلف بكل وضوح وفي مكان واحد.</p>
           </div>
-          <div class="card feat-card reveal" data-reveal style="--delay: 0.21s">
+          <div class="card feat-card reveal" data-reveal style="--delay: 0.18s">
             <div class="feat-icon">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg>
             </div>
@@ -527,7 +526,7 @@
             <p data-lang="en">Interactive category donut charts, daily spending bars, and period comparisons powered by fl_chart.</p>
             <p data-lang="ar">رسوم بيانية تفاعلية لتوزيع المصروفات حسب الفئة ومقارنات يومية وشهرية دقيقة.</p>
           </div>
-          <div class="card feat-card reveal" data-reveal style="--delay: 0.28s">
+          <div class="card feat-card reveal" data-reveal style="--delay: 0.24s">
             <div class="feat-icon">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
             </div>
@@ -535,7 +534,7 @@
             <p data-lang="en">Full RTL/LTR experience (AR, ar_EG, EN, DE, ES, FR, ID, TR, UR) with integer minor-unit precision.</p>
             <p data-lang="ar">دعم كامل للعربية والمصرية والإنجليزية و6 لغات أخرى مع 155 عملة بدقة حسابية بدون أخطاء تقريب.</p>
           </div>
-          <div class="card feat-card reveal" data-reveal style="--delay: 0.35s">
+          <div class="card feat-card reveal" data-reveal style="--delay: 0.30s">
             <div class="feat-icon">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
             </div>
@@ -556,14 +555,14 @@
           <p class="sec-sub" data-lang="ar">تصميم مريح وواضح عشان توصل لكل أرقامك في ثانية.</p>
         </div>
 
-        <div class="coverflow-wrap reveal" data-reveal style="--delay: 0.1s">
+        <div class="coverflow-wrap reveal" data-reveal style="--delay: 0.08s">
           <div class="coverflow-stage" id="cfStage">
-            <div class="cf-slide" data-idx="0"><img src="assets/02_screenshot_1_home_1080x1920.png" alt="Home & Daily Limit" /></div>
-            <div class="cf-slide" data-idx="1"><img src="assets/03_screenshot_2_subscriptions_1080x1920.png" alt="Subscriptions & Installments" /></div>
-            <div class="cf-slide" data-idx="2"><img src="assets/04_screenshot_3_savings_1080x1920.png" alt="Savings & Debts" /></div>
-            <div class="cf-slide" data-idx="3"><img src="assets/05_screenshot_4_reports_1080x1920.png" alt="Visual Reports" /></div>
-            <div class="cf-slide" data-idx="4"><img src="assets/06_screenshot_5_currencies_1080x1920.png" alt="155 Currencies & 8 Languages" /></div>
-            <div class="cf-slide" data-idx="5"><img src="assets/07_screenshot_6_security_1080x1920.png" alt="Offline-First & Cloud Sync" /></div>
+            <div class="cf-slide" data-idx="0"><img src="assets/web/02_home.webp" alt="Home & Daily Limit" width="540" height="960" decoding="async" /></div>
+            <div class="cf-slide" data-idx="1"><img src="assets/web/03_subscriptions.webp" alt="Subscriptions & Installments" width="540" height="960" decoding="async" /></div>
+            <div class="cf-slide" data-idx="2"><img src="assets/web/04_savings.webp" alt="Savings & Debts" width="540" height="960" decoding="async" loading="lazy" /></div>
+            <div class="cf-slide" data-idx="3"><img src="assets/web/05_reports.webp" alt="Visual Reports" width="540" height="960" decoding="async" loading="lazy" /></div>
+            <div class="cf-slide" data-idx="4"><img src="assets/web/06_currencies.webp" alt="155 Currencies & 8 Languages" width="540" height="960" decoding="async" loading="lazy" /></div>
+            <div class="cf-slide" data-idx="5"><img src="assets/web/07_security.webp" alt="Offline-First & Cloud Sync" width="540" height="960" decoding="async" /></div>
           </div>
 
           <div class="cf-caption">
@@ -734,7 +733,7 @@
         activateStoreBadge(heroAs, heroAsEye, STORE_CONFIG.appStoreUrl, 'Download on the', 'متاح على');
       }
 
-      // 2. 3D Coverflow Auto-Scrolling Carousel
+      // 2. 3D Coverflow Auto-Scrolling Carousel (pauses automatically when scrolled offscreen)
       var slideMeta = [
         { en: 'Home & Safe Daily Limit', ar: 'الرئيسية والحد اليومي الآمن' },
         { en: 'Subscriptions & Installments', ar: 'الاشتراكات والأقساط' },
@@ -748,8 +747,10 @@
       var cfTitleEn = document.getElementById('cfTitleEn');
       var cfTitleAr = document.getElementById('cfTitleAr');
       var cfStage = document.getElementById('cfStage');
+      var cfSection = document.getElementById('screenshots');
       var cfIdx = 0;
       var cfTimer = null;
+      var cfVisible = true;
 
       function renderCoverflow() {
         var total = slides.length;
@@ -774,6 +775,7 @@
 
       function startCfAuto() {
         stopCfAuto();
+        if (!cfVisible) return;
         cfTimer = setInterval(function () { goSlide(cfIdx + 1); }, 3600);
       }
       function stopCfAuto() {
@@ -817,7 +819,6 @@
         }, { passive: true });
       }
       renderCoverflow();
-      startCfAuto();
 
       // 3. Language-Synced Trailer + Navbar + Mobile Drawer
       var trailerVideo = document.getElementById('trailerVideo');
@@ -865,18 +866,25 @@
         applyLang(document.documentElement.lang === 'ar' ? 'en' : 'ar');
       });
 
-      // 4. Scroll Reveal + Navbar Scroll-Spy
+      // 4. Bidirectional Scroll Reveal + Navbar Scroll-Spy + Carousel Visibility Pause
       var reveals = Array.prototype.slice.call(document.querySelectorAll('[data-reveal]'));
       if ('IntersectionObserver' in window) {
         var revObs = new IntersectionObserver(function (entries) {
           entries.forEach(function (entry) {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('is-in');
-              revObs.unobserve(entry.target);
-            }
+            entry.target.classList.toggle('is-in', entry.isIntersecting);
           });
-        }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
+        }, { threshold: 0.08, rootMargin: '0px 0px -20px 0px' });
         reveals.forEach(function (el) { revObs.observe(el); });
+
+        if (cfSection) {
+          var cfObs = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              cfVisible = entry.isIntersecting;
+              if (cfVisible) startCfAuto(); else stopCfAuto();
+            });
+          }, { threshold: 0.15 });
+          cfObs.observe(cfSection);
+        }
 
         var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav-center a[data-section]'));
         var secEls = navLinks.map(function (a) { return document.getElementById(a.getAttribute('data-section')); }).filter(Boolean);
@@ -889,10 +897,11 @@
               });
             }
           });
-        }, { threshold: 0.35, rootMargin: '-20% 0px -45% 0px' });
+        }, { threshold: 0.30, rootMargin: '-20% 0px -45% 0px' });
         secEls.forEach(function (sec) { spyObs.observe(sec); });
       } else {
         reveals.forEach(function (el) { el.classList.add('is-in'); });
+        startCfAuto();
       }
     })();
   </script>

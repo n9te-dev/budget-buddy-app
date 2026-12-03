@@ -55,7 +55,17 @@ Try the early Android Beta release directly right now while **Google Play** and 
 | **ARM64 (Recommended)** | Modern 64-bit Android phones (`Android 7.0+`) | `30.2 MB` | [**Download Beta APK (`v1.0.0`)**](https://github.com/amkh3092005-creator/budget-buddy-app/releases/download/v1.0.0/Budget_Buddy_v1.0.0_arm64.apk) | `1D026DF8A1A1E55C38EC94B790E012D37C5E786457F99EF1C29AEF373AE71F82` |
 | **ARMv7 (32-bit Legacy)** | Older 32-bit Android phones | `28.4 MB` | [Download 32-bit APK (`v1.0.0`)](https://github.com/amkh3092005-creator/budget-buddy-app/releases/download/v1.0.0/Budget_Buddy_v1.0.0_armeabi-v7a.apk) | `11653BE7430233D56C44B2FAC9457D5831313C8D83E427F792B710B0DCC74CA3` |
 
-> Also available on the interactive landing page: **[budget-buddy-app Live Showcase](https://amkh3092005-creator.github.io/budget-buddy-app/)**
+> Interactive Showcase Website (with 3D screenshot coverflow, bilingual EN/AR switcher & scroll animations): **[budget-buddy-app Live Showcase](https://amkh3092005-creator.github.io/budget-buddy-app/)**
+
+---
+
+## Official App Trailers (EN + AR)
+
+Watch the 24-second `1080p` product tour directly on the showcase website (auto-switches between English and Egyptian Arabic voiceover with the page language):
+
+- **Watch Live on Website**: https://amkh3092005-creator.github.io/budget-buddy-app/#trailer
+- **English Trailer (MP4, `1080p`, 24s)**: [`assets/budget_buddy_trailer_en.mp4`](assets/budget_buddy_trailer_en.mp4)
+- **Arabic Trailer (Egyptian Voiceover, MP4, `1080p`, 24s)**: [`assets/budget_buddy_trailer_ar.mp4`](assets/budget_buddy_trailer_ar.mp4)
 
 ---
 
