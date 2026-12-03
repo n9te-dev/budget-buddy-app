@@ -105,12 +105,38 @@
     }
     .steps-list { margin-top: 16px; padding-inline-start: 20px; color: var(--muted); font-size: 0.92rem; }
     .steps-list li { margin-bottom: 6px; }
+    .store-badges-row {
+      display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; align-items: center;
+    }
+    .store-badge {
+      display: inline-flex; align-items: center; gap: 11px;
+      padding: 10px 16px; border-radius: 14px;
+      background: rgba(8, 22, 20, 0.92);
+      border: 1px solid rgba(92, 242, 208, 0.24);
+      color: var(--text); text-decoration: none;
+      min-width: 174px; transition: border-color .2s, background .2s, transform .15s;
+    }
+    .store-badge.is-soon { opacity: 0.86; cursor: default; pointer-events: none; }
+    .store-badge.is-live { border-color: rgba(92, 242, 208, 0.55); cursor: pointer; }
+    .store-badge.is-live:hover {
+      text-decoration: none; background: rgba(25, 195, 166, 0.16); transform: translateY(-1px);
+    }
+    .store-badge svg { width: 24px; height: 24px; flex-shrink: 0; }
+    .store-badge-text { display: flex; flex-direction: column; line-height: 1.15; text-align: start; }
+    .store-badge-eyebrow {
+      font-size: 0.68rem; font-weight: 700; letter-spacing: 0.04em;
+      text-transform: uppercase; color: var(--amber);
+    }
+    .store-badge.is-live .store-badge-eyebrow { color: var(--mint); }
+    .store-badge-title { font-size: 0.98rem; font-weight: 800; color: var(--text); margin-top: 2px; }
     .store-stack { display: flex; flex-direction: column; gap: 12px; margin-top: 14px; }
     .store-btn {
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
       padding: 14px 18px; border-radius: 14px; border: 1px solid var(--border);
       background: rgba(5, 13, 12, 0.65); color: var(--text); font-weight: 700;
     }
+    .store-btn-left { display: inline-flex; align-items: center; gap: 11px; }
+    .store-btn-left svg { width: 22px; height: 22px; flex-shrink: 0; }
     .store-btn.is-soon { opacity: 0.72; cursor: default; pointer-events: none; }
     .store-btn.is-live {
       border-color: rgba(92, 242, 208, 0.45);
@@ -214,6 +240,35 @@
             <span data-lang="ar">طريقة التثبيت والمتاجر</span>
           </a>
         </div>
+        <div class="store-badges-row" aria-label="App Stores">
+          <a id="heroGooglePlayBadge" class="store-badge is-soon" href="#download" aria-disabled="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#4285F4" d="M3.6 2.3C3.2 2.7 3 3.3 3 4.1v15.8c0 .8.2 1.4.6 1.8l.1.1 8.9-8.9v-.2L3.7 2.2l-.1.1z"/>
+              <path fill="#34A853" d="M15.6 15.8l-3-3v-.2l3-3 .1.1 3.5 2c1 .6 1 1.5 0 2.1l-3.5 2-.1 0z"/>
+              <path fill="#FBBC05" d="M15.7 15.7l-3.1-3.1-8.9 8.9c.3.3.9.4 1.6 0l10.4-5.8z"/>
+              <path fill="#EA4335" d="M15.7 8.3L5.3 2.5C4.6 2.1 4 2.2 3.7 2.5l8.9 8.9 3.1-3.1z"/>
+            </svg>
+            <div class="store-badge-text">
+              <span class="store-badge-eyebrow" id="heroGpEyebrow">
+                <span data-lang="en">Coming Soon</span>
+                <span data-lang="ar">قريبًا (Coming Soon)</span>
+              </span>
+              <span class="store-badge-title">Google Play</span>
+            </div>
+          </a>
+          <a id="heroAppStoreBadge" class="store-badge is-soon" href="#download" aria-disabled="true">
+            <svg viewBox="0 0 24 24" fill="#F4FFFC" aria-hidden="true">
+              <path d="M16.365 12.695c-.022-2.297 1.875-3.404 1.961-3.457-1.07-1.564-2.734-1.778-3.325-1.802-1.415-.144-2.762.833-3.479.833-.718 0-1.829-.812-3.005-.79-1.547.023-2.974.899-3.77 2.283-1.608 2.79-.411 6.921 1.155 9.184.766 1.106 1.678 2.349 2.877 2.304 1.156-.046 1.592-.747 2.989-.747 1.396 0 1.789.747 3.009.723 1.242-.022 2.029-1.129 2.789-2.238.879-1.285 1.241-2.53 1.262-2.595-.028-.012-2.423-.929-2.463-3.698zM14.091 5.913c.636-.771 1.066-1.842.948-2.913-.918.037-2.028.612-2.685 1.383-.59.681-1.106 1.771-.968 2.817 1.024.08 2.069-.516 2.705-1.287z"/>
+            </svg>
+            <div class="store-badge-text">
+              <span class="store-badge-eyebrow" id="heroAsEyebrow">
+                <span data-lang="en">Coming Soon</span>
+                <span data-lang="ar">قريبًا (Coming Soon)</span>
+              </span>
+              <span class="store-badge-title">App Store</span>
+            </div>
+          </a>
+        </div>
       </div>
       <div class="hero-banner">
         <img src="assets/01_feature_graphic_1024x500.png" alt="Budget Buddy Feature Graphic" />
@@ -267,17 +322,30 @@
           <p data-lang="ar">بمجرد رفع التطبيق رسميًا، الروابط دي هتنقلك مباشرة على صفحات المتاجر.</p>
           <div class="store-stack">
             <a id="googlePlayCardBtn" class="store-btn is-soon" href="#download" aria-disabled="true">
-              <span>Google Play (Android)</span>
+              <span class="store-btn-left">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path fill="#4285F4" d="M3.6 2.3C3.2 2.7 3 3.3 3 4.1v15.8c0 .8.2 1.4.6 1.8l.1.1 8.9-8.9v-.2L3.7 2.2l-.1.1z"/>
+                  <path fill="#34A853" d="M15.6 15.8l-3-3v-.2l3-3 .1.1 3.5 2c1 .6 1 1.5 0 2.1l-3.5 2-.1 0z"/>
+                  <path fill="#FBBC05" d="M15.7 15.7l-3.1-3.1-8.9 8.9c.3.3.9.4 1.6 0l10.4-5.8z"/>
+                  <path fill="#EA4335" d="M15.7 8.3L5.3 2.5C4.6 2.1 4 2.2 3.7 2.5l8.9 8.9 3.1-3.1z"/>
+                </svg>
+                <span>Google Play</span>
+              </span>
               <span class="store-tag" id="googlePlayTag">
                 <span data-lang="en">Coming Soon</span>
-                <span data-lang="ar">قريبًا</span>
+                <span data-lang="ar">قريبًا (Coming Soon)</span>
               </span>
             </a>
             <a id="appStoreCardBtn" class="store-btn is-soon" href="#download" aria-disabled="true">
-              <span>App Store (iOS)</span>
+              <span class="store-btn-left">
+                <svg viewBox="0 0 24 24" fill="#F4FFFC" aria-hidden="true">
+                  <path d="M16.365 12.695c-.022-2.297 1.875-3.404 1.961-3.457-1.07-1.564-2.734-1.778-3.325-1.802-1.415-.144-2.762.833-3.479.833-.718 0-1.829-.812-3.005-.79-1.547.023-2.974.899-3.77 2.283-1.608 2.79-.411 6.921 1.155 9.184.766 1.106 1.678 2.349 2.877 2.304 1.156-.046 1.592-.747 2.989-.747 1.396 0 1.789.747 3.009.723 1.242-.022 2.029-1.129 2.789-2.238.879-1.285 1.241-2.53 1.262-2.595-.028-.012-2.423-.929-2.463-3.698zM14.091 5.913c.636-.771 1.066-1.842.948-2.913-.918.037-2.028.612-2.685 1.383-.59.681-1.106 1.771-.968 2.817 1.024.08 2.069-.516 2.705-1.287z"/>
+                </svg>
+                <span>App Store</span>
+              </span>
               <span class="store-tag" id="appStoreTag">
                 <span data-lang="en">Coming Soon</span>
-                <span data-lang="ar">قريبًا</span>
+                <span data-lang="ar">قريبًا (Coming Soon)</span>
               </span>
             </a>
           </div>
@@ -421,6 +489,10 @@
       var heroCta = document.getElementById('heroPrimaryCta');
       var heroCtaEn = document.getElementById('heroCtaEn');
       var heroCtaAr = document.getElementById('heroCtaAr');
+      var heroGp = document.getElementById('heroGooglePlayBadge');
+      var heroGpEye = document.getElementById('heroGpEyebrow');
+      var heroAs = document.getElementById('heroAppStoreBadge');
+      var heroAsEye = document.getElementById('heroAsEyebrow');
       var gpBtn = document.getElementById('googlePlayCardBtn');
       var gpTag = document.getElementById('googlePlayTag');
       var asBtn = document.getElementById('appStoreCardBtn');
@@ -429,32 +501,32 @@
       var dlSubEn = document.getElementById('dlSubtitleEn');
       var dlSubAr = document.getElementById('dlSubtitleAr');
 
+      function activateStoreBadge(el, eyebrowEl, url, enLabel, arLabel) {
+        el.href = url;
+        el.target = '_blank';
+        el.rel = 'noopener noreferrer';
+        el.classList.remove('is-soon');
+        el.classList.add('is-live');
+        el.removeAttribute('aria-disabled');
+        eyebrowEl.innerHTML = '<span data-lang="en">' + enLabel + '</span><span data-lang="ar">' + arLabel + '</span>';
+      }
+
       if (STORE_CONFIG.googlePlayUrl) {
         heroCta.href = STORE_CONFIG.googlePlayUrl;
         heroCta.target = '_blank';
         heroCta.rel = 'noopener noreferrer';
         heroCtaEn.textContent = 'Get it on Google Play';
         heroCtaAr.textContent = 'حمّله من Google Play';
-        gpBtn.href = STORE_CONFIG.googlePlayUrl;
-        gpBtn.target = '_blank';
-        gpBtn.rel = 'noopener noreferrer';
-        gpBtn.classList.remove('is-soon');
-        gpBtn.classList.add('is-live');
-        gpBtn.removeAttribute('aria-disabled');
-        gpTag.innerHTML = '<span data-lang="en">Available Now</span><span data-lang="ar">متاح الآن</span>';
+        activateStoreBadge(heroGp, heroGpEye, STORE_CONFIG.googlePlayUrl, 'Get it on', 'متاح على');
+        activateStoreBadge(gpBtn, gpTag, STORE_CONFIG.googlePlayUrl, 'Available Now', 'متاح الآن');
         dlSubEn.textContent = 'Download Budget Buddy directly from the official app stores.';
         dlSubAr.textContent = 'حمّل Budget Buddy مباشرة من المتاجر الرسمية.';
         if (apkGuide) apkGuide.classList.add('is-hidden');
       }
 
       if (STORE_CONFIG.appStoreUrl) {
-        asBtn.href = STORE_CONFIG.appStoreUrl;
-        asBtn.target = '_blank';
-        asBtn.rel = 'noopener noreferrer';
-        asBtn.classList.remove('is-soon');
-        asBtn.classList.add('is-live');
-        asBtn.removeAttribute('aria-disabled');
-        asTag.innerHTML = '<span data-lang="en">Available Now</span><span data-lang="ar">متاح الآن</span>';
+        activateStoreBadge(heroAs, heroAsEye, STORE_CONFIG.appStoreUrl, 'Download on the', 'متاح على');
+        activateStoreBadge(asBtn, asTag, STORE_CONFIG.appStoreUrl, 'Available Now', 'متاح الآن');
       }
 
       var btn = document.getElementById('toggleLang');
