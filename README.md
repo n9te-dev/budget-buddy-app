@@ -102,6 +102,6 @@ Watch the 24-second `1080p` product tour directly on the showcase website (auto-
 - **Privacy Policy**: https://n9te-dev.github.io/budget-buddy-app/privacy-policy.html
 - **Account & Data Deletion**: https://n9te-dev.github.io/budget-buddy-app/account-deletion.html
 - **Terms of Use**: https://n9te-dev.github.io/budget-buddy-app/terms.html
-- **Contact**: `support@n9studio.app`
+- **Contact**: `n9studio.dev@gmail.com`
 
 > **Proprietary Notice**: This public repository hosts only the showcase website, store graphics, release APKs, and compliance pages. Application source code is private and **All Rights Reserved**.
