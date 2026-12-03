@@ -147,7 +147,6 @@
       .nav-cta { display: none; }
       .menu-btn { display: inline-flex; }
       header { top: 10px; padding: 0 12px; }
-      section { scroll-margin-top: 84px; }
     }
 
     /* Hero */
@@ -894,49 +893,42 @@
 
       var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav-center a[data-section]'));
       var secEls = navLinks.map(function (a) { return document.getElementById(a.getAttribute('data-section')); }).filter(Boolean);
-      var spyTicking = false;
+      var spyRaf = false;
 
       function updateActiveNav() {
-        spyTicking = false;
-        var activeId = '';
-        var y = window.scrollY || window.pageYOffset || 0;
-        var vh = window.innerHeight || 800;
+        spyRaf = false;
+        if (!secEls.length) return;
+        var sy = window.scrollY || window.pageYOffset || 0;
+        var wh = window.innerHeight || 800;
         var docH = document.documentElement.scrollHeight || 0;
-        if (secEls.length > 0) {
-          if (y + vh >= docH - 24) {
-            activeId = secEls[secEls.length - 1].id;
-          } else {
-            var probeY = y + Math.min(180, vh * 0.28);
-            for (var i = 0; i < secEls.length; i++) {
-              var top = secEls[i].getBoundingClientRect().top + y;
-              if (top <= probeY) {
-                activeId = secEls[i].id;
-              }
-            }
+        var firstTop = secEls[0].getBoundingClientRect().top + sy;
+        var activeId = '';
+
+        if (sy + wh >= docH - 24) {
+          activeId = secEls[secEls.length - 1].id;
+        } else if (sy + Math.max(160, wh * 0.32) >= firstTop) {
+          var marker = sy + Math.min(180, wh * 0.28);
+          for (var i = 0; i < secEls.length; i++) {
+            var topY = secEls[i].getBoundingClientRect().top + sy;
+            if (topY <= marker) activeId = secEls[i].id;
           }
         }
+
         navLinks.forEach(function (a) {
-          a.classList.toggle('active', a.getAttribute('data-section') === activeId);
+          a.classList.toggle('active', activeId !== '' && a.getAttribute('data-section') === activeId);
         });
       }
 
       function scheduleNavUpdate() {
-        if (!spyTicking) {
-          spyTicking = true;
+        if (!spyRaf) {
+          spyRaf = true;
           requestAnimationFrame(updateActiveNav);
         }
       }
 
       window.addEventListener('scroll', scheduleNavUpdate, { passive: true });
       window.addEventListener('resize', scheduleNavUpdate, { passive: true });
-      navLinks.forEach(function (a) {
-        a.addEventListener('click', function () {
-          var targetId = a.getAttribute('data-section');
-          navLinks.forEach(function (lnk) {
-            lnk.classList.toggle('active', lnk.getAttribute('data-section') === targetId);
-          });
-        });
-      });
+      window.addEventListener('hashchange', scheduleNavUpdate);
       updateActiveNav();
     })();
   </script>
