@@ -15,10 +15,10 @@
   </p>
 
   <p>
-    <a href="https://amkh3092005-creator.github.io/budget-buddy-app/">
+    <a href="https://n9te-dev.github.io/budget-buddy-app/">
       <img src="https://img.shields.io/badge/Live_Showcase-Visit_Website-19C3A6?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Live Showcase" />
     </a>
-    <a href="https://github.com/amkh3092005-creator/budget-buddy-app/releases/download/v1.0.0/Budget_Buddy_v1.0.0_arm64.apk">
+    <a href="https://github.com/n9te-dev/budget-buddy-app/releases/download/v1.0.0/Budget_Buddy_v1.0.0_arm64.apk">
       <img src="https://img.shields.io/badge/Android_Beta-Download_v1.0.0_APK-0D9488?style=for-the-badge&logo=android&logoColor=white" alt="Download Android Beta APK v1.0.0" />
     </a>
     <img src="https://img.shields.io/badge/Google_Play-Coming_Soon-1F2937?style=for-the-badge&logo=google-play&logoColor=white" alt="Google Play Coming Soon" />
@@ -52,10 +52,10 @@ Try the early Android Beta release directly right now while **Google Play** and 
 
 | Build Variant | Target Devices | Size | Download | SHA-256 Checksum |
 |---|---|---|---|---|
-| **ARM64 (Recommended)** | Modern 64-bit Android phones (`Android 7.0+`) | `30.2 MB` | [**Download Beta APK (`v1.0.0`)**](https://github.com/amkh3092005-creator/budget-buddy-app/releases/download/v1.0.0/Budget_Buddy_v1.0.0_arm64.apk) | `1D026DF8A1A1E55C38EC94B790E012D37C5E786457F99EF1C29AEF373AE71F82` |
-| **ARMv7 (32-bit Legacy)** | Older 32-bit Android phones | `28.4 MB` | [Download 32-bit APK (`v1.0.0`)](https://github.com/amkh3092005-creator/budget-buddy-app/releases/download/v1.0.0/Budget_Buddy_v1.0.0_armeabi-v7a.apk) | `11653BE7430233D56C44B2FAC9457D5831313C8D83E427F792B710B0DCC74CA3` |
+| **ARM64 (Recommended)** | Modern 64-bit Android phones (`Android 7.0+`) | `30.2 MB` | [**Download Beta APK (`v1.0.0`)**](https://github.com/n9te-dev/budget-buddy-app/releases/download/v1.0.0/Budget_Buddy_v1.0.0_arm64.apk) | `1D026DF8A1A1E55C38EC94B790E012D37C5E786457F99EF1C29AEF373AE71F82` |
+| **ARMv7 (32-bit Legacy)** | Older 32-bit Android phones | `28.4 MB` | [Download 32-bit APK (`v1.0.0`)](https://github.com/n9te-dev/budget-buddy-app/releases/download/v1.0.0/Budget_Buddy_v1.0.0_armeabi-v7a.apk) | `11653BE7430233D56C44B2FAC9457D5831313C8D83E427F792B710B0DCC74CA3` |
 
-> Interactive Showcase Website (with 3D screenshot coverflow, bilingual EN/AR switcher & scroll animations): **[budget-buddy-app Live Showcase](https://amkh3092005-creator.github.io/budget-buddy-app/)**
+> Interactive Showcase Website (with 3D screenshot coverflow, bilingual EN/AR switcher & scroll animations): **[budget-buddy-app Live Showcase](https://n9te-dev.github.io/budget-buddy-app/)**
 
 ---
 
@@ -63,7 +63,7 @@ Try the early Android Beta release directly right now while **Google Play** and 
 
 Watch the 24-second `1080p` product tour directly on the showcase website (auto-switches between English and Egyptian Arabic voiceover with the page language):
 
-- **Watch Live on Website**: https://amkh3092005-creator.github.io/budget-buddy-app/#trailer
+- **Watch Live on Website**: https://n9te-dev.github.io/budget-buddy-app/#trailer
 - **English Trailer (MP4, `1080p`, 24s)**: [`assets/budget_buddy_trailer_en.mp4`](assets/budget_buddy_trailer_en.mp4)
 - **Arabic Trailer (Egyptian Voiceover, MP4, `1080p`, 24s)**: [`assets/budget_buddy_trailer_ar.mp4`](assets/budget_buddy_trailer_ar.mp4)
 
@@ -98,10 +98,10 @@ Watch the 24-second `1080p` product tour directly on the showcase website (auto-
 
 ## Official & Google Play Legal Links
 
-- **Live App Showcase & Download**: https://amkh3092005-creator.github.io/budget-buddy-app/
-- **Privacy Policy**: https://amkh3092005-creator.github.io/budget-buddy-app/privacy-policy.html
-- **Account & Data Deletion**: https://amkh3092005-creator.github.io/budget-buddy-app/account-deletion.html
-- **Terms of Use**: https://amkh3092005-creator.github.io/budget-buddy-app/terms.html
+- **Live App Showcase & Download**: https://n9te-dev.github.io/budget-buddy-app/
+- **Privacy Policy**: https://n9te-dev.github.io/budget-buddy-app/privacy-policy.html
+- **Account & Data Deletion**: https://n9te-dev.github.io/budget-buddy-app/account-deletion.html
+- **Terms of Use**: https://n9te-dev.github.io/budget-buddy-app/terms.html
 - **Contact**: `support@n9studio.app`
 
 > **Proprietary Notice**: This public repository hosts only the showcase website, store graphics, release APKs, and compliance pages. Application source code is private and **All Rights Reserved**.
