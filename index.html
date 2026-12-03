@@ -866,16 +866,38 @@
         applyLang(document.documentElement.lang === 'ar' ? 'en' : 'ar');
       });
 
-      // 4. Bidirectional Scroll Reveal + Navbar Scroll-Spy + Carousel Visibility Pause
+      // 4. Jitter-Proof Bidirectional Scroll Reveal (60px hysteresis prevents top-edge IO bounce loop) + Carousel Visibility Pause
       var reveals = Array.prototype.slice.call(document.querySelectorAll('[data-reveal]'));
-      if ('IntersectionObserver' in window) {
-        var revObs = new IntersectionObserver(function (entries) {
-          entries.forEach(function (entry) {
-            entry.target.classList.toggle('is-in', entry.isIntersecting);
-          });
-        }, { threshold: 0.08, rootMargin: '0px 0px -20px 0px' });
-        reveals.forEach(function (el) { revObs.observe(el); });
+      var revealRaf = false;
+      function updateReveals() {
+        revealRaf = false;
+        var wh = window.innerHeight || 800;
+        for (var i = 0; i < reveals.length; i++) {
+          var el = reveals[i];
+          var rect = el.getBoundingClientRect();
+          if (!el.classList.contains('is-in')) {
+            if (rect.top < wh - 36 && rect.bottom > 48) {
+              el.classList.add('is-in');
+            }
+          } else {
+            if (rect.bottom < -60 || rect.top > wh + 60) {
+              el.classList.remove('is-in');
+            }
+          }
+        }
+      }
+      function scheduleRevealUpdate() {
+        if (!revealRaf) {
+          revealRaf = true;
+          requestAnimationFrame(updateReveals);
+        }
+      }
+      window.addEventListener('scroll', scheduleRevealUpdate, { passive: true });
+      window.addEventListener('resize', scheduleRevealUpdate, { passive: true });
+      window.addEventListener('hashchange', scheduleRevealUpdate);
+      updateReveals();
 
+      if ('IntersectionObserver' in window) {
         if (cfSection) {
           var cfObs = new IntersectionObserver(function (entries) {
             entries.forEach(function (entry) {
@@ -885,9 +907,7 @@
           }, { threshold: 0.15 });
           cfObs.observe(cfSection);
         }
-
       } else {
-        reveals.forEach(function (el) { el.classList.add('is-in'); });
         startCfAuto();
       }
 
