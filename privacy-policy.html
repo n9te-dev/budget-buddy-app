@@ -31,10 +31,16 @@
       line-height: 1.75;
       min-height: 100vh;
       overflow-x: hidden;
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
     }
     html[dir="rtl"] body { font-family: 'Cairo', 'Plus Jakarta Sans', system-ui, sans-serif; }
     a { color: var(--mint); text-decoration: none; }
     a:hover { text-decoration: underline; }
+    img { -webkit-user-drag: none; user-drag: none; }
     .container { max-width: 880px; margin: 0 auto; padding: 0 22px; }
 
     /* Bidirectional Scroll Reveal */
@@ -341,6 +347,26 @@
       window.addEventListener('resize', scheduleRevealUpdate, { passive: true });
       window.addEventListener('hashchange', scheduleRevealUpdate);
       updateReveals();
+
+      /* Disable Text Selection, Drag, Context Menu & Copy Shortcuts */
+      function isEditable(target) {
+        return target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable);
+      }
+      ['copy', 'cut', 'selectstart', 'dragstart', 'contextmenu'].forEach(function (evt) {
+        document.addEventListener(evt, function (e) {
+          if (isEditable(e.target)) return;
+          e.preventDefault();
+        });
+      });
+      document.addEventListener('keydown', function (e) {
+        if (isEditable(e.target)) return;
+        if (e.ctrlKey || e.metaKey) {
+          var k = (e.key || '').toLowerCase();
+          if (k === 'c' || k === 'x' || k === 'a' || k === 'u' || k === 's') {
+            e.preventDefault();
+          }
+        }
+      });
     })();
   </script>
 </body>
