@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Budget Buddy — Smart Daily Budget & Personal Finance</title>
-  <meta name="description" content="Offline-first personal finance & daily budget app built with Flutter, Drift (SQLite), and Firebase. Supports 8 languages and 155 world currencies." />
+  <meta name="description" content="Offline-first personal finance & daily budget app built with Flutter, Drift (SQLite), and Firebase. Download the Android APK or view features across 8 languages and 155 currencies." />
   <link rel="icon" type="image/png" href="assets/00_app_icon_512x512.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -23,6 +23,7 @@
       --radius: 20px;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
       font-family: 'Plus Jakarta Sans', 'IBM Plex Sans Arabic', system-ui, sans-serif;
       background: radial-gradient(circle at 15% 10%, rgba(25, 195, 166, 0.16), transparent 40%),
@@ -72,13 +73,16 @@
     .cta-row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
     .btn-primary {
       background: linear-gradient(135deg, var(--teal), #129E86);
-      color: #041311; font-weight: 800; padding: 12px 22px; border-radius: 12px;
-      display: inline-flex; align-items: center; gap: 8px;
+      color: #041311; font-weight: 800; padding: 13px 22px; border-radius: 12px;
+      display: inline-flex; align-items: center; gap: 8px; cursor: pointer;
+      box-shadow: 0 10px 28px rgba(25, 195, 166, 0.25);
     }
+    .btn-primary:hover { text-decoration: none; filter: brightness(1.07); }
     .btn-secondary {
       border: 1px solid var(--border); background: var(--card); color: var(--text);
-      padding: 12px 20px; border-radius: 12px; font-weight: 600;
+      padding: 13px 20px; border-radius: 12px; font-weight: 600; display: inline-flex; align-items: center; gap: 8px;
     }
+    .btn-secondary:hover { text-decoration: none; border-color: rgba(92, 242, 208, 0.45); }
     .hero-banner {
       border-radius: var(--radius); overflow: hidden;
       border: 1px solid var(--border); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
@@ -87,6 +91,40 @@
     section { padding: 48px 0; }
     .sec-title { font-size: 1.7rem; font-weight: 800; margin-bottom: 8px; }
     .sec-sub { color: var(--muted); margin-bottom: 28px; }
+    .download-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 20px; align-items: stretch; }
+    @media (max-width: 820px) { .download-grid { grid-template-columns: 1fr; } }
+    .dl-meta { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0 18px; }
+    .chip {
+      font-size: 0.8rem; padding: 5px 11px; border-radius: 999px;
+      background: rgba(5, 13, 12, 0.65); border: 1px solid var(--border); color: var(--muted);
+    }
+    .hash-box {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.75rem;
+      color: var(--muted); background: rgba(5, 13, 12, 0.6); border: 1px solid var(--border);
+      padding: 8px 12px; border-radius: 10px; word-break: break-all; margin: 14px 0;
+    }
+    .steps-list { margin-top: 16px; padding-inline-start: 20px; color: var(--muted); font-size: 0.92rem; }
+    .steps-list li { margin-bottom: 6px; }
+    .store-stack { display: flex; flex-direction: column; gap: 12px; margin-top: 14px; }
+    .store-btn {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 14px 18px; border-radius: 14px; border: 1px solid var(--border);
+      background: rgba(5, 13, 12, 0.65); color: var(--text); font-weight: 700;
+    }
+    .store-btn.is-soon { opacity: 0.72; cursor: default; pointer-events: none; }
+    .store-btn.is-live {
+      border-color: rgba(92, 242, 208, 0.45);
+      background: rgba(25, 195, 166, 0.14);
+      color: var(--mint);
+    }
+    .store-btn.is-live:hover { text-decoration: none; background: rgba(25, 195, 166, 0.24); }
+    .store-tag {
+      font-size: 0.76rem; padding: 4px 10px; border-radius: 999px;
+      background: rgba(245, 165, 36, 0.16); border: 1px solid rgba(245, 165, 36, 0.35); color: var(--amber);
+    }
+    .store-btn.is-live .store-tag {
+      background: rgba(25, 195, 166, 0.22); border-color: rgba(92, 242, 208, 0.45); color: var(--mint);
+    }
     .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
     .card {
       background: var(--card); border: 1px solid var(--border);
@@ -116,17 +154,20 @@
     [data-lang="ar"] { display: none; }
     html[lang="ar"] [data-lang="ar"] { display: initial; }
     html[lang="ar"] [data-lang="en"] { display: none; }
-    div[data-lang="ar"], p[data-lang="ar"], h1[data-lang="ar"], h2[data-lang="ar"], h3[data-lang="ar"] { display: none; }
+    div[data-lang="ar"], p[data-lang="ar"], h1[data-lang="ar"], h2[data-lang="ar"], h3[data-lang="ar"], ol[data-lang="ar"] { display: none; }
     html[lang="ar"] div[data-lang="ar"],
     html[lang="ar"] p[data-lang="ar"],
     html[lang="ar"] h1[data-lang="ar"],
     html[lang="ar"] h2[data-lang="ar"],
-    html[lang="ar"] h3[data-lang="ar"] { display: block; }
+    html[lang="ar"] h3[data-lang="ar"],
+    html[lang="ar"] ol[data-lang="ar"] { display: block; }
     html[lang="ar"] div[data-lang="en"],
     html[lang="ar"] p[data-lang="en"],
     html[lang="ar"] h1[data-lang="en"],
     html[lang="ar"] h2[data-lang="en"],
-    html[lang="ar"] h3[data-lang="en"] { display: none; }
+    html[lang="ar"] h3[data-lang="en"],
+    html[lang="ar"] ol[data-lang="en"] { display: none; }
+    .is-hidden { display: none !important; }
   </style>
 </head>
 <body>
@@ -137,6 +178,7 @@
         <span>Budget Buddy</span>
       </a>
       <nav class="nav-links">
+        <a href="#download"><span data-lang="en">Download</span><span data-lang="ar">التحميل</span></a>
         <a href="#features"><span data-lang="en">Features</span><span data-lang="ar">المميزات</span></a>
         <a href="#screenshots"><span data-lang="en">Screenshots</span><span data-lang="ar">لقطات الشاشة</span></a>
         <a href="#architecture"><span data-lang="en">Architecture</span><span data-lang="ar">البنية البرمجية</span></a>
@@ -163,18 +205,83 @@
           تطبيق Budget Buddy بيحول راتبك الشهري وفواتيرك واشتراكاتك وأقساطك وأهداف الادخار إلى حد يومي آمن وواضح — شغال أوفلاين بالكامل على جهازك مع مزامنة سحابية اختيارية وآمنة عبر Firebase.
         </p>
         <div class="cta-row">
-          <span class="btn-primary">
-            <span data-lang="en">Google Play · Coming Soon</span>
-            <span data-lang="ar">قريبًا على Google Play</span>
-          </span>
-          <a class="btn-secondary" href="#architecture">
-            <span data-lang="en">Explore Tech Stack</span>
-            <span data-lang="ar">استكشف البنية البرمجية</span>
+          <a id="heroPrimaryCta" class="btn-primary" href="https://github.com/amkh3092005-creator/budget-buddy-app/releases/download/v1.0.0/Budget_Buddy_v1.0.0_arm64.apk">
+            <span id="heroCtaEn" data-lang="en">Download for Android (APK v1.0.0)</span>
+            <span id="heroCtaAr" data-lang="ar">تحميل للأندرويد (APK v1.0.0)</span>
+          </a>
+          <a class="btn-secondary" href="#download">
+            <span data-lang="en">Install Guide &amp; Stores</span>
+            <span data-lang="ar">طريقة التثبيت والمتاجر</span>
           </a>
         </div>
       </div>
       <div class="hero-banner">
         <img src="assets/01_feature_graphic_1024x500.png" alt="Budget Buddy Feature Graphic" />
+      </div>
+    </section>
+
+    <section id="download">
+      <h2 class="sec-title" data-lang="en">Download Budget Buddy</h2>
+      <h2 class="sec-title" data-lang="ar">تحميل تطبيق Budget Buddy</h2>
+      <p class="sec-sub" id="dlSubtitleEn" data-lang="en">Install the Android preview APK directly right now while Google Play &amp; App Store listings are finalized.</p>
+      <p class="sec-sub" id="dlSubtitleAr" data-lang="ar">تقدر تحمّل نسخة الأندرويد المباشرة دلوقتي فورًا وتجرب التطبيق لحد ما ينزل رسميًا على Google Play و App Store.</p>
+
+      <div class="download-grid">
+        <div class="card" id="directApkCard">
+          <h3><span data-lang="en">Android Direct Download (Early Access)</span><span data-lang="ar">تحميل مباشر للأندرويد (نسخة المعاينة)</span></h3>
+          <div class="dl-meta">
+            <span class="chip">Version: v1.0.0</span>
+            <span class="chip">Size: 30.2 MB (arm64-v8a)</span>
+            <span class="chip">Android 7.0+</span>
+          </div>
+          <div class="cta-row">
+            <a id="apkArm64Btn" class="btn-primary" href="https://github.com/amkh3092005-creator/budget-buddy-app/releases/download/v1.0.0/Budget_Buddy_v1.0.0_arm64.apk">
+              <span data-lang="en">Download Android APK (30.2 MB)</span>
+              <span data-lang="ar">تحميل ملف APK للأندرويد (30.2 MB)</span>
+            </a>
+            <a id="apkArm32Link" class="btn-secondary" href="https://github.com/amkh3092005-creator/budget-buddy-app/releases/download/v1.0.0/Budget_Buddy_v1.0.0_armeabi-v7a.apk">
+              <span data-lang="en">32-bit Legacy APK (28.4 MB)</span>
+              <span data-lang="ar">نسخة الهواتف الأقدم 32-bit (28.4 MB)</span>
+            </a>
+          </div>
+          <div class="hash-box">
+            <strong>SHA-256 (arm64):</strong> 1D026DF8A1A1E55C38EC94B790E012D37C5E786457F99EF1C29AEF373AE71F82
+          </div>
+          <div id="apkInstallGuide">
+            <ol class="steps-list" data-lang="en">
+              <li>Tap <strong>Download Android APK</strong> above and wait for the 30.2 MB file to finish.</li>
+              <li>Open the downloaded <code>Budget_Buddy_v1.0.0_arm64.apk</code>; if Android asks, allow installs from your browser once.</li>
+              <li>Tap <strong>Install</strong> and launch Budget Buddy.</li>
+            </ol>
+            <ol class="steps-list" data-lang="ar">
+              <li>اضغط على زر <strong>تحميل ملف APK للأندرويد</strong> وانتظر تحميل الملف (30.2 MB).</li>
+              <li>افتح ملف <code>Budget_Buddy_v1.0.0_arm64.apk</code>، ولو الموبايل طلب سماح التثبيت من المتصفح فعّله مرة واحدة.</li>
+              <li>اضغط <strong>تثبيت (Install)</strong> واستمتع بالتطبيق فورًا.</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3><span data-lang="en">Official App Stores</span><span data-lang="ar">المتاجر الرسمية</span></h3>
+          <p data-lang="en">Once published, these links automatically take you directly to the official stores.</p>
+          <p data-lang="ar">بمجرد رفع التطبيق رسميًا، الروابط دي هتنقلك مباشرة على صفحات المتاجر.</p>
+          <div class="store-stack">
+            <a id="googlePlayCardBtn" class="store-btn is-soon" href="#download" aria-disabled="true">
+              <span>Google Play (Android)</span>
+              <span class="store-tag" id="googlePlayTag">
+                <span data-lang="en">Coming Soon</span>
+                <span data-lang="ar">قريبًا</span>
+              </span>
+            </a>
+            <a id="appStoreCardBtn" class="store-btn is-soon" href="#download" aria-disabled="true">
+              <span>App Store (iOS)</span>
+              <span class="store-tag" id="appStoreTag">
+                <span data-lang="en">Coming Soon</span>
+                <span data-lang="ar">قريبًا</span>
+              </span>
+            </a>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -298,7 +405,58 @@
   </footer>
 
   <script>
+    // Paste your official store URLs here when published -> buttons automatically switch & redirect!
+    const STORE_CONFIG = {
+      googlePlayUrl: '', // e.g. 'https://play.google.com/store/apps/details?id=com.budgetbuddy.budget_buddy'
+      appStoreUrl: '',   // e.g. 'https://apps.apple.com/app/id...'
+      apkArm64Url: 'https://github.com/amkh3092005-creator/budget-buddy-app/releases/download/v1.0.0/Budget_Buddy_v1.0.0_arm64.apk',
+      apkArm32Url: 'https://github.com/amkh3092005-creator/budget-buddy-app/releases/download/v1.0.0/Budget_Buddy_v1.0.0_armeabi-v7a.apk',
+      apkVersion: 'v1.0.0',
+      apkArm64Size: '30.2 MB',
+      apkArm32Size: '28.4 MB',
+      apkArm64Sha256: '1D026DF8A1A1E55C38EC94B790E012D37C5E786457F99EF1C29AEF373AE71F82'
+    };
+
     (function () {
+      var heroCta = document.getElementById('heroPrimaryCta');
+      var heroCtaEn = document.getElementById('heroCtaEn');
+      var heroCtaAr = document.getElementById('heroCtaAr');
+      var gpBtn = document.getElementById('googlePlayCardBtn');
+      var gpTag = document.getElementById('googlePlayTag');
+      var asBtn = document.getElementById('appStoreCardBtn');
+      var asTag = document.getElementById('appStoreTag');
+      var apkGuide = document.getElementById('apkInstallGuide');
+      var dlSubEn = document.getElementById('dlSubtitleEn');
+      var dlSubAr = document.getElementById('dlSubtitleAr');
+
+      if (STORE_CONFIG.googlePlayUrl) {
+        heroCta.href = STORE_CONFIG.googlePlayUrl;
+        heroCta.target = '_blank';
+        heroCta.rel = 'noopener noreferrer';
+        heroCtaEn.textContent = 'Get it on Google Play';
+        heroCtaAr.textContent = 'حمّله من Google Play';
+        gpBtn.href = STORE_CONFIG.googlePlayUrl;
+        gpBtn.target = '_blank';
+        gpBtn.rel = 'noopener noreferrer';
+        gpBtn.classList.remove('is-soon');
+        gpBtn.classList.add('is-live');
+        gpBtn.removeAttribute('aria-disabled');
+        gpTag.innerHTML = '<span data-lang="en">Available Now</span><span data-lang="ar">متاح الآن</span>';
+        dlSubEn.textContent = 'Download Budget Buddy directly from the official app stores.';
+        dlSubAr.textContent = 'حمّل Budget Buddy مباشرة من المتاجر الرسمية.';
+        if (apkGuide) apkGuide.classList.add('is-hidden');
+      }
+
+      if (STORE_CONFIG.appStoreUrl) {
+        asBtn.href = STORE_CONFIG.appStoreUrl;
+        asBtn.target = '_blank';
+        asBtn.rel = 'noopener noreferrer';
+        asBtn.classList.remove('is-soon');
+        asBtn.classList.add('is-live');
+        asBtn.removeAttribute('aria-disabled');
+        asTag.innerHTML = '<span data-lang="en">Available Now</span><span data-lang="ar">متاح الآن</span>';
+      }
+
       var btn = document.getElementById('toggleLang');
       function applyLang(lang) {
         document.documentElement.lang = lang;
